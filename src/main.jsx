@@ -40,9 +40,10 @@ const APP_VERSION = "1.0.0-dev";
 const DATA_VERSION = window.HabitTrackerStorage?.DATA_VERSION || 1;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_HABITS = 25;
+const appAssetUrl = (path) => new URL(String(path || "").replace(/^\.\//, "").replace(/^\//, ""), window.location.href).href;
 const icons = (window.HABIT_ICON_OPTIONS || []).map((icon) => ({
   ...icon,
-  src: icon.src.replace(/^\.\//, "").replace(/^\//, ""),
+  src: appAssetUrl(icon.src),
 }));
 const defaultIcon = icons[0]?.id || "star";
 const iconSet = new Set(icons.map((icon) => icon.id));
@@ -110,7 +111,7 @@ const defaultDesignCollapsedPanels = {
 };
 
 const moodAssetBase = "public/assets/moods";
-const moodAsset = (folder, slug, extension = "svg") => `${moodAssetBase}/${folder}/${slug}.${extension}`;
+const moodAsset = (folder, slug, extension = "svg") => appAssetUrl(`${moodAssetBase}/${folder}/${slug}.${extension}`);
 const moodEmotion = (name, folder, color, background, slug = name.toLowerCase(), extension = "svg") => ({
   name,
   slug,

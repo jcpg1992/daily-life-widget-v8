@@ -19,6 +19,7 @@ function PreviousMonthsSummary({
   const CORKBOARD_TUNER_KEY = "daily-life-corkboard-award-tuner-v1";
   const CORKBOARD_FRAME_TUNER_KEY = "daily-life-corkboard-frame-tuner-v5";
   const CORKBOARD_GAP_COLOR_KEY = "daily-life-corkboard-gap-color-v1";
+  const summaryAssetUrl = (path) => new URL(String(path || "").replace(/^\.\//, "").replace(/^\//, ""), window.location.href).href;
   const corkboardGapColors = [
     { name: "Black", value: "#000000" },
     { name: "Pale Sage", value: "#c6cdbb" },
@@ -414,7 +415,7 @@ function PreviousMonthsSummary({
             "--corkboard-pan-y": `${frameTuning.y}%`,
           }}
         >
-          <img alt="" aria-hidden="true" src={`public/assets/corkboards/${corkboardFileForCount(badgeCount)}`} />
+          <img alt="" aria-hidden="true" src={summaryAssetUrl(`public/assets/corkboards/${corkboardFileForCount(badgeCount)}`)} />
           {badgeCount > 0 && isLocalPreview && (
             <button
               aria-label="Open corkboard icon tuning"

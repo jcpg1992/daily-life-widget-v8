@@ -78,12 +78,13 @@ function normalizeSignalImage(src) {
   const image = String(src || "").trim();
   if (!image) return "";
   if (image.startsWith("data:") || image.startsWith("blob:") || image.startsWith("http://") || image.startsWith("https://")) return image;
-  if (image.startsWith("/public/assets/")) return image.slice(1);
-  if (image.startsWith("public/assets/")) return image;
-  if (image.startsWith("./public/assets/")) return image.replace("./public/", "public/");
-  if (image.startsWith("/assets/backgrounds/")) return image.replace("/assets/backgrounds/", "public/assets/backgrounds/");
-  if (image.startsWith("assets/backgrounds/")) return image.replace("assets/backgrounds/", "public/assets/backgrounds/");
-  if (image.startsWith("./assets/backgrounds/")) return image.replace("./assets/backgrounds/", "public/assets/backgrounds/");
+  const toAppUrl = (path) => new URL(path.replace(/^\.\//, "").replace(/^\//, ""), window.location.href).href;
+  if (image.startsWith("/public/assets/")) return toAppUrl(image);
+  if (image.startsWith("public/assets/")) return toAppUrl(image);
+  if (image.startsWith("./public/assets/")) return toAppUrl(image);
+  if (image.startsWith("/assets/backgrounds/")) return toAppUrl(image.replace("/assets/backgrounds/", "public/assets/backgrounds/"));
+  if (image.startsWith("assets/backgrounds/")) return toAppUrl(image.replace("assets/backgrounds/", "public/assets/backgrounds/"));
+  if (image.startsWith("./assets/backgrounds/")) return toAppUrl(image.replace("./assets/backgrounds/", "public/assets/backgrounds/"));
   return image;
 }
 
