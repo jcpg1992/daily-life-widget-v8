@@ -78,9 +78,9 @@ function normalizeSignalImage(src) {
   const image = String(src || "").trim();
   if (!image) return "";
   if (image.startsWith("data:") || image.startsWith("blob:") || image.startsWith("http://") || image.startsWith("https://")) return image;
+  if (image.startsWith("/public/assets/")) return image.slice(1);
   if (image.startsWith("public/assets/")) return image;
-  if (image.startsWith("public/assets/")) return image;
-  if (image.startsWith(".public/assets/")) return image.replace("./public/", "public/");
+  if (image.startsWith("./public/assets/")) return image.replace("./public/", "public/");
   if (image.startsWith("/assets/backgrounds/")) return image.replace("/assets/backgrounds/", "public/assets/backgrounds/");
   if (image.startsWith("assets/backgrounds/")) return image.replace("assets/backgrounds/", "public/assets/backgrounds/");
   if (image.startsWith("./assets/backgrounds/")) return image.replace("./assets/backgrounds/", "public/assets/backgrounds/");

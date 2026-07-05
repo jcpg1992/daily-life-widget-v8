@@ -42,7 +42,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_HABITS = 25;
 const icons = (window.HABIT_ICON_OPTIONS || []).map((icon) => ({
   ...icon,
-  src: icon.src.startsWith("/") ? icon.src : `/${icon.src}`,
+  src: icon.src.replace(/^\.\//, "").replace(/^\//, ""),
 }));
 const defaultIcon = icons[0]?.id || "star";
 const iconSet = new Set(icons.map((icon) => icon.id));
