@@ -1,0 +1,9 @@
+{
+  "name": "daily-life-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Life Notion widget",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

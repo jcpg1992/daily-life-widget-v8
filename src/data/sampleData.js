@@ -1,0 +1,5 @@
+window.HabitTrackerSampleData = {
+  createDemoHabits() {
+    return [];
+  },
+};
